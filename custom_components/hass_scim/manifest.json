@@ -1,13 +1,21 @@
 {
   "domain": "hass_scim",
   "name": "SCIM Provisioning",
-  "codeowners": ["@SneakyRcon"],
+  "codeowners": [
+    "@SneakyRcon"
+  ],
   "config_flow": true,
-  "dependencies": ["http"],
-  "after_dependencies": ["auth_oidc"],
+  "dependencies": [
+    "http"
+  ],
+  "after_dependencies": [
+    "auth_oidc"
+  ],
   "documentation": "https://github.com/SneakyRcon/hass-scim",
   "integration_type": "service",
   "iot_class": "local_push",
-  "requirements": ["scim2-server==0.11.0"],
-  "version": "0.1.0"
+  "requirements": [
+    "scim2-server==0.11.0"
+  ],
+  "version": "0.1.1"
 }

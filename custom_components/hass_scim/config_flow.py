@@ -58,6 +58,14 @@ class SCIMConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             return self.async_show_form(step_id="user", data_schema=schema(user_input), errors=result)
         return self.async_show_form(step_id="user", data_schema=schema({CONF_BASE_URL: (self.hass.config.external_url or "https://home-assistant.example").rstrip("/") + "/scim/v2"}))
 
+    async def async_step_import(self, user_input):
+        """Import once; all subsequent settings are managed by the UI."""
+        await self.async_set_unique_id(DOMAIN)
+        self._abort_if_unique_id_configured()
+        if errors(user_input):
+            return self.async_abort(reason="invalid_import")
+        return self.async_create_entry(title="SCIM Provisioning", data=user_input)
+
     async def async_step_reconfigure(self, user_input=None):
         entry = self._get_reconfigure_entry()
         if user_input is not None:

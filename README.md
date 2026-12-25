@@ -19,3 +19,16 @@ SCIM DELETE deactivates the HA user and revokes refresh/API tokens, preserving p
 `python -m pip install -r requirements-test.txt && python -m pytest -q`
 
 Native auth-manager smoke test (requires an existing Home Assistant runtime image): run `PYTHONPATH=. python tests/native_smoke.py` inside a disposable HA environment with the manifest requirement installed. It exercises genuine HA users, credential linking, ownership transfer, role changes, session revocation and reactivation.
+
+### Optional unattended setup
+
+For automation, the integration also imports a one-time YAML block into an ordinary HA config entry. Once the entry is loaded, remove the YAML block (and its temporary secret, if used); later changes use the Reconfigure UI. Example:
+
+```yaml
+hass_scim:
+  base_url: https://home-assistant.example/scim/v2
+  oidc_issuer: https://idp.example/application/o/home-assistant/
+  token: !secret scim_token
+  owner_group: haos-owner
+  admin_group: haos-admins
+```

@@ -30,7 +30,8 @@
     },
     "abort": {
       "already_configured": "SCIM provisioning is already configured.",
-      "reconfigure_successful": "SCIM configuration updated."
+      "reconfigure_successful": "SCIM configuration updated.",
+      "invalid_import": "SCIM configuration is invalid."
     }
   }
 }

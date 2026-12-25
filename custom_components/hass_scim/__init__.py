@@ -2,16 +2,33 @@
 from __future__ import annotations
 
 import json
+import voluptuous as vol
 from aiohttp import web
 from homeassistant.components.http import HomeAssistantView
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import ConfigEntry, SOURCE_IMPORT
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.storage import Store
+from homeassistant.helpers import config_validation as cv
 
 from .const import DOMAIN, ROOT, CONF_TOKEN, CONF_BASE_URL, CONF_ISSUER, CONF_OWNER_GROUP, CONF_ADMIN_GROUP
 from .ha_backend import HomeAssistantBackend
 from .provisioning import Provisioning
+
+CONFIG_SCHEMA = vol.Schema({DOMAIN: vol.Schema({
+    vol.Required(CONF_TOKEN): cv.string,
+    vol.Required(CONF_BASE_URL): cv.string,
+    vol.Required(CONF_ISSUER): cv.string,
+    vol.Required(CONF_OWNER_GROUP): cv.string,
+    vol.Required(CONF_ADMIN_GROUP): cv.string,
+})}, extra=vol.ALLOW_EXTRA)
+
+
+async def async_setup(hass, config):
+    """Optionally import a one-time YAML setup into a native config entry."""
+    if DOMAIN in config and not hass.config_entries.async_entries(DOMAIN):
+        hass.async_create_task(hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_IMPORT}, data=config[DOMAIN]))
+    return True
 
 
 class SCIMView(HomeAssistantView):

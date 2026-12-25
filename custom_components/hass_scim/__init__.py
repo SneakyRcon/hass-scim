@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.storage import Store
 
-from .const import DOMAIN, ROOT, CONF_TOKEN, CONF_BASE_URL, CONF_OWNER_GROUP, CONF_ADMIN_GROUP
+from .const import DOMAIN, ROOT, CONF_TOKEN, CONF_BASE_URL, CONF_ISSUER, CONF_OWNER_GROUP, CONF_ADMIN_GROUP
 from .ha_backend import HomeAssistantBackend
 from .provisioning import Provisioning
 
@@ -42,7 +42,7 @@ class SCIMView(HomeAssistantView):
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     data = hass.data.setdefault(DOMAIN, {})
-    manager = Provisioning(entry.data[CONF_TOKEN], entry.data[CONF_BASE_URL], entry.data[CONF_OWNER_GROUP], entry.data[CONF_ADMIN_GROUP], Store(hass, 1, DOMAIN + ".resources", private=True), HomeAssistantBackend(hass))
+    manager = Provisioning(entry.data[CONF_TOKEN], entry.data[CONF_BASE_URL], entry.data[CONF_OWNER_GROUP], entry.data[CONF_ADMIN_GROUP], Store(hass, 1, DOMAIN + ".resources", private=True), HomeAssistantBackend(hass, entry.data[CONF_ISSUER]))
     try:
         await manager.load()
     except Exception as exc:

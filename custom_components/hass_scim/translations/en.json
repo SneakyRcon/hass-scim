@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {"title": "SCIM Provisioning", "description": "Connect your trusted identity provider. Use the same stable subject as hass-oidc-auth's OIDC sub.", "data": {"base_url": "SCIM endpoint URL", "token": "Bearer token", "owner_group": "Owner group", "admin_group": "Administrator group"}},
+      "reconfigure": {"title": "SCIM Provisioning", "data": {"base_url": "SCIM endpoint URL", "token": "Bearer token", "owner_group": "Owner group", "admin_group": "Administrator group"}}
+    },
+    "error": {"invalid_url": "Enter the full HTTPS /scim/v2 endpoint URL.", "invalid_token": "Use a token of at least 32 characters without whitespace.", "invalid_groups": "Choose distinct non-empty owner and administrator groups."},
+    "abort": {"already_configured": "SCIM provisioning is already configured.", "reconfigure_successful": "SCIM configuration updated."}
+  }
+}
